@@ -74,9 +74,56 @@
 - **Android**：下载 `.apk` 直接安装（如系统提示「未知来源应用」，允许安装即可）。
 - **iOS / iPadOS**：未签名 `.ipa`，支持 **LiveContainer + SideStore**（推荐）、**TrollStore（巨魔商店）** 或电脑端 **Sideloadly / AltStore** 签名安装。
 
-### 🌐 直连检测小贴士
-- 为确保测出的出口 IP 与纯净度准确反映节点本身，建议电脑端在检测时保持 `xray` 直连（若同时开启了 **Proxifier** 或全局透明代理，请将 `xray` / `PurityChecker` 设为 Direct 直连，或检测时暂时切回规则模式）。
-- 将筛选好的纯净节点扫码导入手机小火箭或安卓 v2rayNG 后，记得关闭旧云端订阅的自动更新，出门脱离 Wi-Fi 也能稳定使用本地节点。
+---
+
+<a id="direct-test-guide"></a>
+## 🌐 直连测试配置指南（使用 TUN / Proxifier 必看）
+
+> [!IMPORTANT]
+> **节点纯净度与测速必须使用「直连测试」**！PurityChecker 会由本机直接启动独立 Xray 进程连接待测节点；如果此时系统同时开启了 **TUN 虚拟网卡（全局接管）** 或 **Proxifier（全局进程劫持）**，待测节点的流量会被**二次套娃代理**，导致延迟和速度严重失真，甚至出现「所有不同节点测出的出口 IP 和纯净分全部一模一样」的误判。
+
+### ✅ 最省心方案（推荐，零配置）
+- **电脑端（Windows / macOS）**：测试节点期间，**暂时关闭代理软件的 `TUN 模式`**（切回普通的「系统代理」或「清除系统代理」即可）并**暂停/退出 Proxifier**。  
+  PurityChecker 内部测速默认直连、不走系统 HTTP 代理，因此在普通「系统代理」模式下：**你一边照常翻墙浏览网页，一边也能 100% 直连精准测节点，互不干扰！**
+- **手机 / 平板端（Android / iOS）**：移动端已内置 Xray 核心，检测前请**先断开手机上的 VPN / Shadowrocket（小火箭）/ v2rayNG 连接**，测完导出后再开启。
+
+### 🔧 进阶方案：保持 Proxifier 开启时如何配置直连？
+如果你习惯全程开着 **Proxifier（Windows / macOS）**，请添加一条**置顶直连规则**：
+1. 打开 Proxifier → 菜单 **`Profile`** → **`Proxification Rules...`**（代理规则）。
+2. 点击 **`Add...`** 新增一条规则，并**拖动到规则列表最顶部（优先级最高）**：
+   - **Name**：`PurityChecker Direct`
+   - **Applications（目标进程）**：
+     - **Windows**：`xray.exe; PurityChecker-Windows-x64.exe; python.exe`（如自行重命名过 `.exe`，请一并填入新文件名）
+     - **macOS**：`xray; purity-engine; PurityChecker`
+   - **Target hosts**：`Any`（同时确保列表顶部已有 `127.0.0.1; localhost` 对应 `Direct`，保证浏览器访问 `http://127.0.0.1:8787` 直连不走代理）
+   - **Action**：选择 **`Direct`（直连）**
+3. 保存生效即可。
+   - *小提示*：如果你需要用「远程订阅链接」一键拉取被墙订阅，只需确保本机能拉取该订阅 URL（或先用 v2rayN 同步本地库）；**点击「TCP 预检 / 测纯净度 / 测速」时，务必确保 `xray` 进程命中 `Direct` 规则**。
+
+### 🔧 进阶方案：使用 v2rayN / Clash / Mihomo TUN 模式时如何配置？
+- **v2rayN（TUN 模式）**：
+  - **推荐做法**：测试前取消勾选主界面底部的 **「启用 Tun」**（仅保留系统代理），测完再重新勾选。
+  - **规则放行做法**：若希望开着 TUN 直接测，可进入 v2rayN **`设置` → `路由设置`**，在当前路由规则最顶部新增一条 `direct`（直连）规则，按进程名（Process）匹配并放行：
+    - Windows：`xray.exe`、`PurityChecker-Windows-x64.exe`
+    - macOS：`xray`、`purity-engine`、`PurityChecker`
+- **Clash Verge / Mihomo / FlClash（TUN 模式）**：
+  - 推荐测试前先关闭 **TUN 模式**（保留「系统代理」即可）；或在自定义规则顶部加入 `PROCESS-NAME` 指向 `DIRECT`：
+    ```yaml
+    # Windows
+    - PROCESS-NAME,xray.exe,DIRECT
+    - PROCESS-NAME,PurityChecker-Windows-x64.exe,DIRECT
+    # macOS
+    - PROCESS-NAME,xray,DIRECT
+    - PROCESS-NAME,purity-engine,DIRECT
+    - PROCESS-NAME,PurityChecker,DIRECT
+    ```
+- **注意冲突**：请勿同时开启 **TUN 模式** 与 **Proxifier**，二者分别在网卡层和进程层接管流量，极易引发路由死循环或直连失效。
+
+### 🔍 1 秒自检：怎么确认自己现在是「真直连」？
+- 勾选 **3～5 个不同地区** 的节点测一次纯净度：
+  - ✅ **真直连正常**：每个节点测出的 **出口 IP 与地区各不相同**，与节点实际落地一致。
+  - ❌ **被 TUN / Proxifier 套娃劫持了**：多个不同地区节点测出来的 **出口 IP 完全一模一样**（或全部显示成你当前正在挂着的代理节点 IP），此时请按上面步骤关闭 TUN 或将 `xray` 进程加入 `Direct` 后重测。
+- 另外，将筛选好的纯净节点扫码导入手机小火箭或安卓 v2rayNG 后，记得关闭旧云端订阅的自动更新，出门脱离 Wi-Fi 也能稳定使用本地节点。
 
 ---
 
