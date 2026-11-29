@@ -1,0 +1,111 @@
+<div align="center">
+
+# 🛡️ PurityChecker · 节点纯净度与测速工作台
+
+**v2rayN / v2rayNG / Shadowrocket（小火箭）本地代理 IP 纯净度检测、防风控筛选、克制测速与格式互转工具**  
+**Windows / macOS / Android / iOS 四端全覆盖 · 100% 本地运行 · 零云端上传 · 完全免费**
+
+[![GitHub Stars](https://img.shields.io/github/stars/amiamii1983/PurityChecker?style=for-the-badge&logo=github&color=f59e0b)](https://github.com/amiamii1983/PurityChecker/stargazers)
+[![GitHub Release](https://img.shields.io/github/v/release/amiamii1983/PurityChecker?style=for-the-badge&color=0ea5e9)](https://github.com/amiamii1983/PurityChecker/releases)
+[![Downloads](https://img.shields.io/github/downloads/amiamii1983/PurityChecker/total?style=for-the-badge&color=10b981)](https://github.com/amiamii1983/PurityChecker/releases)
+[![Platforms](https://img.shields.io/badge/平台-Win%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-6366f1?style=for-the-badge)](#📥-下载与安装)
+[![Local Only](https://img.shields.io/badge/100%25%20本地运行-零订阅上传-22c55e?style=for-the-badge)](#🔒-隐私与安全承诺)
+
+👉 **[立即前往 Releases 下载四端最新版（EXE / DMG / APK / IPA）](https://github.com/amiamii1983/PurityChecker/releases)** 👈
+
+*如果 PurityChecker 帮你筛出了真正干净的住宅 / 原生节点、避开了账号风控坑，欢迎点击右上角 **⭐ Star** 支持一下！*
+
+</div>
+
+---
+
+## 💡 为什么需要 PurityChecker？
+
+- **注册 / 登录海外账号频频风控？** 很多节点名字写着“纯净原生”，实际落地却是高危机房、广播 IP，或是随时漂移的 Cloudflare 共享出口。
+- **普通测速把自建节点 / Workers 订阅跑爆？** 暴力高并发测速极易瞬间耗尽 Cloudflare 免费额度或触发上游风控。
+- **跨设备导节点太折腾？** 电脑端测完还要手动复制给 iPhone 小火箭、iPad、安卓手机 / 电视盒子，格式还不兼容，一更新还把旧分组覆盖掉。
+
+**PurityChecker** 正是为解决以上痛点打造的 **本地节点体检与分流筛选工作台**！
+
+---
+
+## ✨ 核心功能亮点
+
+| 模块 | 核心能力 |
+| :--- | :--- |
+| 🎯 **高精度 IP 纯净度检测** | 接入与 **IPPure 官方同源** 的风险评分体系（`≤15 极纯净` / `16~25 纯净` / `26~50 一般` / `51~70 较高风险` / `>70 极度风险`），清晰标识 **住宅原生 / 住宅广播 / 机房原生 / 机房广播**、真实出口 IP、国家地区与 ASN 运营商。 |
+| ⚠️ **Cloudflare 出口漂移预警** | 自动识别 `AS13335 (Cloudflare)` 共享出口并标红提示 **`CF出口·易漂移`**，提供一键筛选「非 CF 出口」与「一键删除高风险（>50）」。 |
+| 🛡️ **极致克制、护航额度** | **TCP 预检 0 上游消耗** → **纯净度轻量化探测** → **单并发限流测速**（可自定义限流 MB 与超时秒数）；内置 CF 请求预算上限保护，不浪费一丁点流量。 |
+| 📱 **四端对称导出 & 分组不覆盖** | 自动按 `纯净分 地区 属性 速度` 简短重命名（如 `8分 🇯🇵JP 住宅原生 4.3M`）；支持局域网扫码导入 **Shadowrocket（小火箭）** 与 **v2rayNG**，以及一键复制分享链接给 **v2rayN**；每次导出冻结独立批次快照，彻底解决旧版 v2rayNG 多次导入互相覆盖的问题。 |
+| 🔄 **全协议支持 & 离线格式互转** | 支持 `VLESS / VMess / Trojan / Shadowsocks`（全面兼容小火箭专有链接格式），内置纯本地 **「节点格式转换」** 工具（小火箭 ↔ 标准链接 ↔ Base64 订阅离线互转）。 |
+| 🗂️ **已保留订阅 & 过期提醒** | 支持将当前筛选好的订阅独立保存至「已保留订阅」，清空主列表互不影响；检测结果超过 12 小时自动提示时效变化，支持按需勾选重测。 |
+| ⚡ **智能识别本机 v2rayN** | Windows / macOS 端自动扫描运行中的 v2rayN 进程及常见安装目录，一键同步本地订阅分组并复用内置 Xray 核心；也支持在网页端手动指定路径并永久记忆。 |
+
+---
+
+## 📥 下载与安装
+
+前往 [**GitHub Releases**](https://github.com/amiamii1983/PurityChecker/releases) 按设备下载对应安装包：
+
+| 平台 | 文件名 | 运行说明 |
+| :--- | :--- | :--- |
+| **Windows 10 / 11 (x64)** | `PurityChecker-Windows-x64.exe` | 单文件绿色原生程序，双击即用，**无需安装 Python** |
+| **macOS (Apple Silicon M 系列)** | `PurityChecker-macOS-arm64.dmg` | 原生 `.app` 应用包，拖入「应用程序」即用，顶部菜单栏常驻 |
+| **Android (手机 / 平板 / 电视盒子)** | `PurityChecker-Android-arm64.apk` | 内置 Xray 核心，脱离电脑独立运行与局域网分享 |
+| **iOS / iPadOS (16.0+)** | `PurityChecker-iOS-iPadOS.ipa` | 内置 libXray 核心，脱离电脑独立运行与导出 |
+
+### 🖥️ Windows 使用说明
+1. 双击运行 `PurityChecker-Windows-x64.exe`，程序会自动在默认浏览器打开 `http://127.0.0.1:8787`。
+2. **使用期间请保持终端窗口开启**；关闭窗口即可彻底停止本地服务，不驻留后台进程。
+3. 本程序需调用本机 **v2rayN** 内置的 `xray.exe` 进行实测：程序会自动检测运行中的 v2rayN 及常见路径；如放在自定义盘符目录，在网页顶部填入 v2rayN 文件夹路径并保存即可。
+4. 首次运行若弹出 Windows SmartScreen 蓝色提示框，点击 **「更多信息 → 仍要运行」** 即可。
+
+### 🍎 macOS 使用说明
+1. 双击打开 `PurityChecker-macOS-arm64.dmg`，将 **`PurityChecker.app`** 拖入 `Applications（应用程序）`。
+2. 因个人免费分发未购买 Apple 开发者公证证书，**首次打开若提示「已损坏」或「无法验证开发者」**，请打开「终端」执行以下命令放行后再次双击打开：
+   ```bash
+   xattr -cr /Applications/PurityChecker.app
+   ```
+3. 启动后会自动打开工作台网页并在顶部状态栏显示盾牌图标，点击状态栏图标可随时重新打开网页或一键退出服务。
+4. 需本机安装 macOS 版 **v2rayN**（自动识别 `~/Library/Application Support/v2rayN` 与 `/Applications/v2rayN.app` 内置 Xray 核心）。
+
+### 📱 Android / iOS 使用说明
+- **移动端已完整内置 Xray 核心**，无需电脑即可直接在手机 / 平板上导入订阅、测纯净度、测速并导出给小火箭或 v2rayNG！
+- **Android**：下载 `.apk` 直接安装（如系统提示「未知来源应用」，允许安装即可）。
+- **iOS / iPadOS**：未签名 `.ipa`，支持 **LiveContainer + SideStore**（推荐）、**TrollStore（巨魔商店）** 或电脑端 **Sideloadly / AltStore** 签名安装。
+
+### 🌐 直连检测小贴士
+- 为确保测出的出口 IP 与纯净度准确反映节点本身，建议电脑端在检测时保持 `xray` 直连（若同时开启了 **Proxifier** 或全局透明代理，请将 `xray` / `PurityChecker` 设为 Direct 直连，或检测时暂时切回规则模式）。
+- 将筛选好的纯净节点扫码导入手机小火箭或安卓 v2rayNG 后，记得关闭旧云端订阅的自动更新，出门脱离 Wi-Fi 也能稳定使用本地节点。
+
+---
+
+## 🔒 隐私与安全承诺
+
+- **100% 本地闭环**：所有节点解析、SQLite 缓存、Xray 探测与格式转换全部在您的本机运行，**零任何遥测、零云端上传**，您的订阅地址和节点信息绝不会离开自己的设备。
+- **校验透明**：每个 Release 版本均附带官方 **SHA-256** 校验码，下载后可自行核对文件完整性。
+- **使用声明**：本工具仅用于网络连通性诊断、代理链路质量评估与 IP 风险自检，请严格遵守所在地区法律法规。
+
+---
+
+## 🌟 作者的其他精选项目
+
+如果这款工具帮你省了大把折腾时间，也欢迎看看我的另外两款免费作品，觉得好用别忘了顺手点个 ⭐ **Star**：
+
+| 项目 | 简介 | 支持平台 |
+| :--- | :--- | :--- |
+| 🛡️ **[PurityChecker](https://github.com/amiamii1983/PurityChecker)** | **节点纯净度与测速工作台（本项目）** — IP 纯净度检测、防风控筛选、克制测速、四端导出与格式互转 | Win / Mac / Android / iOS |
+| ⚡ **[iosdm](https://github.com/amiamii1983/iosdm)** | **轻量原生 iOS / iPadOS 多线程断点续传下载器** — 支持 MediaFire / Google Drive / GitHub 等海外网盘直链解析、自动跟随代理分流、空闲零耗电 | iOS / iPadOS |
+| 🐟 **[Fish-Puzzle](https://github.com/amiamii1983/Fish-Puzzle)** | **小鱼方块** — 完全免费无广告的经典「街霸方块」复刻，支持竖横屏与本地双人 Wi-Fi 联机对战 | Android / iOS / Chrome / Edge |
+
+---
+
+## ❤️ 支持作者
+
+本项目完全免费、无广告，业余时间持续迭代打磨四端体验。  
+如果 **PurityChecker** 帮到了你，欢迎点亮右上角 **⭐ Star** 让更多朋友看到；若愿意请作者喝杯咖啡，将是我持续免费更新的最大动力，衷心感谢！
+
+<div align="center">
+  <img width="240" alt="赞赏码" src="https://github.com/user-attachments/assets/112d50c3-323b-47da-b5c9-3787c4e6e36c" />
+  <br /><sub><b>微信 / 支付宝赞赏支持，感谢您的每一份鼓励 ❤️</b></sub>
+</div>
